@@ -1,21 +1,21 @@
 ---
-title: "Teste com Quarto"
-author: "Gabriela da Silva Raqueti"
+title: "Testando o Quarto"
+author: "Gabriela Raqueti"
 format: html
 ---
 
-## Pinguins
-
-Teste da Pratica 10 usando os dados `penguins`, que ja vem no R.
+Primeira vez usando o Quarto! Peguei os mesmos valores de urease do script.R só pra ver como fica um gráfico aqui dentro.
 
 ```{r}
-#| label: fig-pinguins
+#| label: fig-urease
 #| echo: false
-#| fig-cap: "Bico x nadadeira por especie"
+#| fig-cap: "Valores de atividade de urease do script.R"
 library(ggplot2)
-ggplot(penguins, aes(x = flipper_len, y = bill_len, color = species)) +
-  geom_point() +
+urease <- data.frame(amostra = 1:5, atividade = c(1.34, 0, 1.37, 0.578, 0.355))
+ggplot(urease, aes(x = factor(amostra), y = atividade)) +
+  geom_col(fill = "#D8A48F") +
+  labs(x = "amostra", y = "atividade de urease") +
   theme_bw()
 ```
 
-A @fig-pinguins mostra que as especies se separam bem.
+Na @fig-urease dá pra ver que uma das amostras deu zero... ainda preciso olhar isso com calma.
