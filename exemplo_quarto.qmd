@@ -1,0 +1,21 @@
+---
+title: "Teste com Quarto"
+author: "Gabriela da Silva Raqueti"
+format: html
+---
+
+## Pinguins
+
+Teste da Pratica 10 usando os dados `penguins`, que ja vem no R.
+
+```{r}
+#| label: fig-pinguins
+#| echo: false
+#| fig-cap: "Bico x nadadeira por especie"
+library(ggplot2)
+ggplot(penguins, aes(x = flipper_len, y = bill_len, color = species)) +
+  geom_point() +
+  theme_bw()
+```
+
+A @fig-pinguins mostra que as especies se separam bem.
